@@ -1,56 +1,60 @@
 
 
-# This Method
-This method works by performing the following steps:
 
-Calculate the angle from an endpoint which points in the direction of the target winding number level curve. 
 
-![initialangle](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/1117aad8-168d-4dda-9df3-19f7727cba7e)
+# Fast Winding Number Polygon Repair
+This method works by performing two main steps:
 
-Then construct a level curve vector field function.
+Calculate the starting angle: 
 
-![vector_field](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/256c7d51-2d1e-4927-a95b-c91367e589a8)
-Using the initial direction, follow the vector field until an endpoint is reached.
+![startingang](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/9ac4cac5-bfbe-46bd-84ac-41bee330642a)
 
-![follow vec 2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/69352f63-e76e-49e9-93c2-e2667ebab1b6)
+Follow a vector field in the initial direction until an endpoint is reached.
+
+![all2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/c9dcf641-924e-4294-af70-92b5a29d2b34)
+
+Following this vector field produces the same curve that is found in other methods, while requiring far less computation.
+
+![overlayed](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/1fa831ef-ddb8-4e08-adbf-e90f68dfcc5c)
+
 This algorithm computes the connectivity between endpoints and can output the repaired polygon with no new points.
+
 ![repaired2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/1a5a0375-8d86-4cf6-bdc6-d0463d90081e)
 
-### How the level curve vector field is computed
+### Vector Field
+The vector field used here is the level curve of the winding number. This is a function which, given a point, will output the direction of zero change in winding number.
 
-To compute the winding number at a given point for a single segment, subtract the angle of the two vectors which point at the start and end of the segment.
+The formula to compute the winding number for a single line segment is:
 
-$$atan2(end-pt) - atan2(start-pt)$$
+$$atan2({\color{blue}end-pt}) - atan2({\color{green}start-pt}) $$
 
 ![angle](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/2cadf994-bc4f-4337-9b39-13389b865656)
 
-Repeating this for all other line segments produces the total winding number at that point.
-$$Winding\_Number(pt) = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
-
+Repeating this for all other line segments produces the total winding number.
+$$W(pt) = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
 The gradient of the atan2 function is:
 $$\nabla \text{atan2}=\left({-y\over x^2+y^2}, \ {x\over x^2+y^2}\right)$$
-The level curve is the vector field in the direction of _least_ change and is orthogonal to the gradient. This can be written as:
-$$level = \left({x\over x^2+y^2}, \ {y\over x^2+y^2}\right)$$ 
+The level curve, which is the vector field in the direction of _least_ change, is orthogonal to the gradient. This can be written as:
+$$level(x,y) =\left({x\over x^2+y^2}, \ {y\over x^2+y^2}\right)$$ 
+Thus, the level curve for all segments is:
+$$LevelCurve(pt) =\sum_{start,end}^{segs}level(end-pt) - level(start-pt)$$
+In practice, only the ends of a polyline are used, as intermediate points cancel out.
+### Initial Direction
+Given the formula for calculating a winding number:
+$$W(pt) = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
+We compute the winding number for the end of a given segment. Here, the angle at end1 is left as an unknown angle.
+$$W(end_1)  = \theta_{end} - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ... $$
+In this case, the winding number is known, so the expression can be written:
+$$w_{target}  = \theta_{end}  - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
+Solving for θ yields:
+$$\theta_{end}  = \pi-w_{target} - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
+Generally, the target winding number is π, so this further simplifies to
+$$\theta_{end}  = - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
+In summary, this formula yields the direction of the target winding number.
 
-In this way we can compute the level curve vector field for all segments:
-$$Level\_Curve(pt) =\sum_{start,end}^{segs}level(end-pt) - level(start-pt)$$
+![startingang](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/9ac4cac5-bfbe-46bd-84ac-41bee330642a)
 
-Following this vector field produces the same curve that is found in other methods, while requiring far less computation.
-![overlayed](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/1fa831ef-ddb8-4e08-adbf-e90f68dfcc5c)
-### How the initial direction is computed
-Using the formula for winding numbers, we compute the winding number for an endpoint of a segment. 
-$$Winding\_Number(pt) = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
-However, we leave the end angle as a variable, as it cannot be computed with atan2. 
-$$Winding\_Number(pt)  = X - atan2(start-pt) + \sum_{start,end}^{other\_segs} atan2(end-pt) - atan2(start-pt) $$
-Given we know what we want the winding number to be (generally pi radians) the expression can be written:
-$$\pi  = X - atan2(start-pt) + \sum_{start,end}^{other\_segs} atan2(end-pt) - atan2(start-pt) $$
-
-If we rearrange this it becomes:
-$$-X =  - \pi - atan2(start-pt) + \sum_{start,end}^{other\_segs} atan2(end-pt) - atan2(start-pt) $$
-Adding pi to both sides
-$$\pi-X =  - atan2(start-pt) + \sum_{start,end}^{other\_segs} atan2(end-pt) - atan2(start-pt) $$
-Which, due to angle identities becomes
-$$X =  - atan2(start-pt) + \sum_{start,end}^{other\_segs} atan2(end-pt) - atan2(start-pt)$$
+In practice, only the ends of a polyline are used, as intermediate points cancel out.
 # Other Method
 Graph the winding number at every pixel.
 
