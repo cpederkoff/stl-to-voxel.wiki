@@ -61,6 +61,12 @@ In summary, this formula yields the direction of the target winding number.
 
 ![1](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7782dadc-9514-4f7b-834e-6630f564d571)
 
+Varying the target winding number changes the path through the vector field
+
+<kbd>
+  <img src="https://github.com/cpederkoff/stl-to-voxel/assets/6548797/28c4113e-0a3d-461c-9544-e18d37977eb3">
+</kbd>
+
 In practice, only the ends of a polyline are used, as intermediate points cancel out.
 # Other Method
 Graph the winding number at every pixel.
