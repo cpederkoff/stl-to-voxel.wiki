@@ -21,7 +21,7 @@ This algorithm computes the connectivity between endpoints and can output the re
 
 ![repaired2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/1a5a0375-8d86-4cf6-bdc6-d0463d90081e)
 
-### Vector Field
+## Vector Field
 The vector field used here is the level curve of the winding number. This is a function which, given a point, will output the direction of zero change in winding number.
 
 The formula to compute the winding number for a single line segment is:
@@ -39,7 +39,7 @@ $$level(x,y) =\left({x\over x^2+y^2}, \ {y\over x^2+y^2}\right)$$
 Thus, the level curve for all segments is:
 $$LevelCurve(pt) =\sum_{start,end}^{segs}level(end-pt) - level(start-pt)$$
 In practice, only the ends of a polyline are used, as intermediate points cancel out.
-### Initial Direction
+## Initial Direction
 Given the formula for calculating a winding number:
 $$W(pt) = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
 We compute the winding number for the end of a given segment. Here, the angle at end1 is left as an unknown angle.
