@@ -10,7 +10,7 @@ Follow a vector field in the initial direction until an endpoint is reached.
 
 ![2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/65f48b61-0dcc-4587-8659-14489e20372d)
 
-Following this vector field produces the same curve that is found in other methods, while requiring far less computation.
+Following this vector field produces the same curve that is found in previous methods, while requiring far less computation.
 
 ![3](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7dc78f49-3c17-4221-af58-2ff8286142d7)
 
@@ -68,7 +68,7 @@ Varying the target winding number changes the path through the vector field
 </kbd>
 
 In practice, only the ends of a polyline are used, as intermediate points cancel out.
-# Other Method
+# Previous Method
 Graph the winding number at every pixel.
 
 ![6](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/ea44f3f2-166f-40a4-af74-02b1c8fc2765)
