@@ -1,8 +1,5 @@
 Welcome to the stl-to-voxel wiki!
 
-# Program Flow
-![stl-to-voxel1.png](https://raw.githubusercontent.com/youngkiu/stl-to-voxel/master/wiki/stl-to-voxel1.png)
+## [Program Flow](/Program-Flow)
 
-# Paint Pixel
-![stl-to-voxel2.png](https://raw.githubusercontent.com/youngkiu/stl-to-voxel/master/wiki/stl-to-voxel2.png)
-
+## [Polygon Repair Method](/Polygon-Repair-Method)
