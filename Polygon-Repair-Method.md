@@ -10,7 +10,7 @@ Follow a vector field in the initial direction until an endpoint is reached.
 
 ![2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/65f48b61-0dcc-4587-8659-14489e20372d)
 
-Following this vector field produces the same curve that is found in previous methods, while requiring far less computation.
+Following this vector field produces the same curve that is found in previous per-pixel winding number based methods, while requiring far less computation.
 
 ![3](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7dc78f49-3c17-4221-af58-2ff8286142d7)
 
