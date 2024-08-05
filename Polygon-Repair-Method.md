@@ -1,6 +1,9 @@
 
 # Fast Winding Number Polygon Repair
-This method works by performing two main steps:
+This method works as follows: 
+Given a set of acyclic polylines, find a path from an endpoint to a startpoint. Iterate over all endpoints until the polygon is fully repaired.
+The path has the property that it is equivalent to the output from a naive winding number + threshold.
+The method works with two main steps:
 
 Calculate the starting angle: 
 
