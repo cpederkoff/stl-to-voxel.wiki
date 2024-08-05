@@ -11,7 +11,7 @@ Follow a vector field in the initial direction until an endpoint is reached.
 ![2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/65f48b61-0dcc-4587-8659-14489e20372d)
 
 Following this vector field produces the same curve that is found in previous per-pixel winding number based methods, while requiring far less computation. (Yellow: previous pixel winding number threshold method. Blue: this method)
-Accuracy can be improved by using a smaller step size or more sophisticated integration methods like RK4.
+Accuracy can be improved by using a smaller step size or more sophisticated integration methods like [RK4](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods).
 
 ![3](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7dc78f49-3c17-4221-af58-2ff8286142d7)
 
