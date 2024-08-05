@@ -11,10 +11,11 @@ Follow a vector field in the initial direction until an endpoint is reached.
 ![2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/65f48b61-0dcc-4587-8659-14489e20372d)
 
 Following this vector field produces the same curve that is found in previous per-pixel winding number based methods, while requiring far less computation. (Yellow: previous pixel winding number threshold method. Blue: this method)
+Accuracy can be improved by using a smaller step size or more sophisticated integration methods like RK4.
 
 ![3](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7dc78f49-3c17-4221-af58-2ff8286142d7)
 
-Additionally, this algorithm computes the connectivity between endpoints and can output the repaired polygon with no new points.
+Additionally, because this algorithm operates on polygons, it computes the connectivity between endpoints and can therefore output a repaired polygon with no new points.
 
 ![4](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7d265286-fdd5-42bd-bf9f-a7d57595674c)
 
@@ -31,11 +32,13 @@ Repeating this for all other line segments produces the total winding number.
 $$W(pt) = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
 
 The gradient of the atan2 function is:
+
 $$\nabla \text{atan2}=\left({-y\over x^2+y^2}, \ {x\over x^2+y^2}\right)$$
 
 ![grad](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/3c915bad-76c1-4675-ab0e-d8e542e935f6)
 
 The level curve, which is the vector field in the direction of _least_ change, is orthogonal to the gradient. This can be written as:
+
 $$level(x,y) =\left({x\over x^2+y^2}, \ {y\over x^2+y^2}\right)$$ 
 
 ![level1](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/12323737-f122-479f-bad0-dc29d7c9e6fb)
@@ -88,4 +91,4 @@ Every pixel above a threshold is considered inside.
 
 ![7](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/e4e6996f-2566-4958-abf4-82502e1bbdb6)
 
-This is simpler conceptually, but computationally expensive to compute. It requires computation per-pixel, and produces rasterized output, not a connected polygon.
+While this is simpler conceptually, it requires computation per-pixel so is more computationally expensive. This also produces rasterized output with curved artifacts.
