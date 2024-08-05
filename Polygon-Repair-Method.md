@@ -29,6 +29,7 @@ $$\theta = atan2({\color{green}end-pt}) - atan2({\color{blue}start-pt}) $$
 ![5](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/41cf21fb-79b7-496a-8eca-00046e2e8af8)
 
 Repeating this for all other line segments produces the total winding number.
+
 $$W(pt) = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
 
 The gradient of the atan2 function is:
@@ -74,6 +75,8 @@ $$\theta_{end}  = - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
 In summary, this formula yields the direction of the target winding number.
 
 ![1](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7782dadc-9514-4f7b-834e-6630f564d571)
+
+Additionally, because the output required is (Δx, Δy) and not θ, by exploiting [atan2 identities](https://en.wikipedia.org/wiki/Atan2#Angle_sum_and_difference_identity) the output can be computed without any calls to atan2.
 
 Varying the target winding number changes the path through the vector field
 
