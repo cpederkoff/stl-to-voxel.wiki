@@ -10,16 +10,16 @@ Follow a vector field in the initial direction until an endpoint is reached.
 
 ![2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/65f48b61-0dcc-4587-8659-14489e20372d)
 
-Following this vector field produces the same curve that is found in previous per-pixel winding number based methods, while requiring far less computation.
+Following this vector field produces the same curve that is found in previous per-pixel winding number based methods, while requiring far less computation. (Yellow: previous pixel winding number threshold method. Blue: this method)
 
 ![3](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7dc78f49-3c17-4221-af58-2ff8286142d7)
 
-This algorithm computes the connectivity between endpoints and can output the repaired polygon with no new points.
+Additionally, this algorithm computes the connectivity between endpoints and can output the repaired polygon with no new points.
 
 ![4](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7d265286-fdd5-42bd-bf9f-a7d57595674c)
 
-## Vector Field
-The vector field used here is the level curve of the winding number. This is a function which, given a point, will output the direction of zero change in winding number.
+## Computing the Vector Field
+The vector field used in this algorithm is a function which, given a point, will output the direction of zero change in winding number. 
 
 The formula to compute the winding number for a single line segment is:
 
@@ -29,6 +29,7 @@ $$\theta = atan2({\color{green}end-pt}) - atan2({\color{blue}start-pt}) $$
 
 Repeating this for all other line segments produces the total winding number.
 $$W(pt) = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
+
 The gradient of the atan2 function is:
 $$\nabla \text{atan2}=\left({-y\over x^2+y^2}, \ {x\over x^2+y^2}\right)$$
 
@@ -48,15 +49,25 @@ $$LevelCurve(pt) =\sum_{start,end}^{segs}level(end-pt) - level(start-pt)$$
 In practice, only the ends of a polyline are used, as intermediate points cancel out.
 ## Initial Direction
 Given the formula for calculating a winding number:
+
 $$W(pt) = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
+
 We compute the winding number for the end of a given segment. Here, the angle at end1 is left as an unknown angle.
+
 $$W(end_1)  = \theta_{end} - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ... $$
+
 In this case, the winding number is known, so the expression can be written:
+
 $$w_{target}  = \theta_{end}  - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
+
 Solving for θ yields:
+
 $$\theta_{end}  = \pi-w_{target} - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
+
 Generally, the target winding number is π, so this further simplifies to
+
 $$\theta_{end}  = - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
+
 In summary, this formula yields the direction of the target winding number.
 
 ![1](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7782dadc-9514-4f7b-834e-6630f564d571)
