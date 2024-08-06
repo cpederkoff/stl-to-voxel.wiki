@@ -88,7 +88,7 @@ Varying the target winding number changes the path through the vector field
 </kbd>
 
 In practice, only the ends of a polyline are used, as intermediate points cancel out.
-# Previous Method
+# Other Methods
 Graph the winding number at every pixel.
 
 ![6](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/ea44f3f2-166f-40a4-af74-02b1c8fc2765)
@@ -97,4 +97,5 @@ Every pixel above a threshold is considered inside.
 
 ![7](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/e4e6996f-2566-4958-abf4-82502e1bbdb6)
 
-While this is simpler conceptually, it requires computation per-pixel so is more computationally expensive. This also produces rasterized output with curved artifacts.
+This is the process used in [this paper](https://dl.acm.org/doi/abs/10.1145/2461912.2461916)
+While this is simpler conceptually, it requires per-pixel computations so is asymptotically more computationally expensive. This also produces rasterized output with potentially curved artifacts.
