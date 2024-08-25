@@ -1,20 +1,33 @@
+# Previous Methods
+Graph the winding number at every pixel. Every pixel above a threshold is considered inside.
+
+![6](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/ea44f3f2-166f-40a4-af74-02b1c8fc2765)
+![7](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/e4e6996f-2566-4958-abf4-82502e1bbdb6)
+
+This is the process used in [this paper](https://dl.acm.org/doi/abs/10.1145/2461912.2461916)
+
+This method is inefficient because:
+* winding number is computed for every pixel
+* winding number computation requires multiple atan2 calls
+
+
+This method is non-ideal because:
+* It produces a rasterized output instead of preserving the polygon format
+* It is indirectly computing a path to close a polyline
 
 # Fast Winding Number Polygon Repair
-This method works as follows: 
-Given a set of acyclic polylines, find a path from an endpoint to a startpoint. Iterate over all endpoints until the polygon is fully repaired.
-The path has the property that it is equivalent to the output from a naive winding number + threshold.
+This method directly computes a path to connect the ends of polylines.
+It does this by computing a vector field of equivalent winding number values, computes an initial value, then numerically integrates. 
 The method works with two main steps:
 
-Calculate the starting angle: 
+Calculate the vector field, calculate the starting angle, numerically integrate.
 
+![vecfield](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/527b7f54-fcbf-48a8-88c8-ef5e9ff315cc)
 ![1](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/e443127d-c1c6-40d6-a1bd-3a0febe10e59)
-
-Follow a vector field in the initial direction until an endpoint is reached.
-
 ![2](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/65f48b61-0dcc-4587-8659-14489e20372d)
 
-Following this vector field produces the same curve that is found in previous per-pixel winding number based methods, while requiring far less computation. (Yellow: previous pixel winding number threshold method. Blue: this method)
-Accuracy can be improved by using a smaller step size or more sophisticated integration methods like [RK4](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods).
+Following this vector field produces the same curve that is found in previous methods, while requiring far less computation. (Yellow: previous pixel winding number threshold method. Blue: this method)
+Accuracy can be improved by using a smaller step size or more sophisticated numerical integration methods like [RK4](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods).
 
 ![3](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/7dc78f49-3c17-4221-af58-2ff8286142d7)
 
@@ -88,14 +101,3 @@ Varying the target winding number changes the path through the vector field
 </kbd>
 
 In practice, only the ends of a polyline are used, as intermediate points cancel out.
-# Other Methods
-Graph the winding number at every pixel.
-
-![6](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/ea44f3f2-166f-40a4-af74-02b1c8fc2765)
-
-Every pixel above a threshold is considered inside.
-
-![7](https://github.com/cpederkoff/stl-to-voxel/assets/6548797/e4e6996f-2566-4958-abf4-82502e1bbdb6)
-
-This is the process used in [this paper](https://dl.acm.org/doi/abs/10.1145/2461912.2461916)
-While this is simpler conceptually, it requires per-pixel computations so is asymptotically more computationally expensive. This also produces rasterized output with potentially curved artifacts.
