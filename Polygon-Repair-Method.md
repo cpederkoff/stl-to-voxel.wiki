@@ -17,7 +17,7 @@ This method is non-ideal because:
 
 # Fast Winding Number Polygon Repair
 This method directly computes a path to connect the ends of polylines.
-It does this by computing a vector field of equivalent winding number values, computes an initial value, then numerically integrates. 
+It does this by computing the level curve (a vector field of least change) of winding number values, computes an initial value, then numerically integrates. 
 The method works with two main steps:
 
 Calculate the vector field, calculate the starting angle, numerically integrate.
