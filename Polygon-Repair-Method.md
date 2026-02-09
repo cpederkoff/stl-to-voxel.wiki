@@ -78,13 +78,9 @@ We compute the winding number for the end of a given segment. Here, the angle at
 
 $$\pi = \theta_{end} - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ... $$
 
-In this case, the winding number is known, so the expression can be written:
-
-$$\pi  = \theta_{end} - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ...$$
-
 Solving for θ yields:
 
-$$\theta_{end}  = \pi-w_{target} - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
+-$$\theta_{end}  = -\pi - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
 
 Generally, the target winding number is π, so this further simplifies to
 
