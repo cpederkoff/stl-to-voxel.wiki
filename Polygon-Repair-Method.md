@@ -68,7 +68,7 @@ $$LevelCurve(pt) =\sum_{start,end}^{segs}level(end-pt) - level(start-pt)$$
 
 In practice, only the ends of a polyline are used, as intermediate points cancel out.
 ## Initial Direction
-We would like to compute the initial direction from an endpoint to start numerical integration. To do this we pick a target winding number. $$\pi$$ is used in this example.
+We would like to compute the initial direction from an endpoint to start numerical integration. To do this we set a target winding number of $$\pi$$. We also want to solve for the point $$end_1$$ 
 
 Given the formula for calculating a winding number we first set it to our target of $$\pi$$:
 
@@ -76,11 +76,11 @@ $$\pi = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
 
 We compute the winding number for the end of a given segment. Here, the angle at end1 is left as an unknown angle.
 
-$$W(end_1)  = \theta_{end} - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ... $$
+$$\pi = \theta_{end} - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ... $$
 
 In this case, the winding number is known, so the expression can be written:
 
-$$w_{target}  = \theta_{end}  - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ...$$
+$$\pi  = \theta_{end} - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ...$$
 
 Solving for θ yields:
 
