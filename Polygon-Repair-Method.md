@@ -80,7 +80,7 @@ $$\pi = \theta_{end} - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ... $
 
 Solving for θ yields:
 
--$$\theta_{end}  = -\pi - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
+$$-\theta_{end}  = -\pi - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
 
 Generally, the target winding number is π, so this further simplifies to
 
