@@ -74,9 +74,9 @@ Given the formula for calculating a winding number we first set it to our target
 
 $$\pi = \sum_{start,end}^{segs} atan2(end-pt) - atan2(start-pt)$$
 
-We compute the winding number for the end of a given segment. Here, the angle at end1 is left as an unknown angle.
+We compute the winding number for the start of a given segment. Here, the angle at start1 is left as an unknown angle.
 
-$$\pi = \theta_{end} - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ... $$
+$$\pi = atan2(end_1-start_1) - \theta_{start} + \sum_{start,end}^{OtherSegs} ... $$
 
 Solving for θ yields:
 
@@ -84,7 +84,7 @@ $$-\theta_{end}  = -\pi - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
 
 Generally, the target winding number is π, so this further simplifies to
 
-$$\theta_{end}  = - atan2(start-pt) + \sum_{start,end}^{OtherSegs} ...$$
+$$\theta_{end}  = - atan2(start_1-end_1) + \sum_{start,end}^{OtherSegs} ...$$
 
 In summary, this formula yields the direction of the target winding number.
 
